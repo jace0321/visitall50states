@@ -319,6 +319,12 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
+    #mapWrap { touch-action:none; user-select:none; -webkit-user-select:none; }
+    #photoRenderCanvas { object-fit:contain; }
+    @media(max-width:768px){
+      #mapWrap { min-height:0; height:clamp(260px, 66dvh, 540px); }
+      #mapWrap .zoom-controls button { width:42px; height:42px; }
+    }
     .mapInner.dragging {
       /* No transition during drag */
     }
@@ -1641,7 +1647,7 @@ function blankOutSvg() {
   const mapInner = document.getElementById("mapInner");
 
   // Map zoom/pan state
-  let mapZoom = 1;
+  let mapZoom = window.innerWidth <= 768 ? 1.45 : 1;
   let mapPanX = 0;
   let mapPanY = 0;
   let suppressPhotoMapClickUntil = 0;
@@ -1652,7 +1658,7 @@ function blankOutSvg() {
     mapInner.style.transform = `translate(${mapPanX}px, ${mapPanY}px) scale(${mapZoom})`;
   }
 
-  function zoomMap(delta, centerX, centerY) {
+  function zoomMap(delta, centerX, centerY, shiftX = 0, shiftY = 0) {
     const oldZoom = mapZoom;
     mapZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, mapZoom * delta));
 
@@ -1666,8 +1672,8 @@ function blankOutSvg() {
       const cx = centerX - rect.left - rect.width / 2;
       const cy = centerY - rect.top - rect.height / 2;
       const scale = mapZoom / oldZoom;
-      mapPanX = cx - (cx - mapPanX) * scale;
-      mapPanY = cy - (cy - mapPanY) * scale;
+      mapPanX = shiftX + cx - (cx - mapPanX) * scale;
+      mapPanY = shiftY + cy - (cy - mapPanY) * scale;
     }
 
     // Constrain pan to keep map visible
@@ -1677,9 +1683,13 @@ function blankOutSvg() {
 
   function constrainPan() {
     const rect = mapWrap.getBoundingClientRect();
-    const maxPan = (mapZoom - 1) * Math.max(rect.width, rect.height) / 2;
-    mapPanX = Math.max(-maxPan, Math.min(maxPan, mapPanX));
-    mapPanY = Math.max(-maxPan, Math.min(maxPan, mapPanY));
+    // Allow some movement at full view while keeping the map reachable.
+    const width = Math.min(rect.width, rect.height * 1000 / 589);
+    const limit = (size, viewport) => Math.max(size * 0.18, (size * mapZoom - viewport) / 2 + size * 0.12);
+    const x = limit(width, rect.width);
+    const y = limit(width * 589 / 1000, rect.height);
+    mapPanX = Math.max(-x, Math.min(x, mapPanX));
+    mapPanY = Math.max(-y, Math.min(y, mapPanY));
   }
 
   function resetMapZoom() {
@@ -1689,9 +1699,10 @@ function blankOutSvg() {
     updateMapTransform();
   }
 
+  updateMapTransform();
   // Zoom buttons
   document.getElementById("zoomIn").addEventListener("click", () => zoomMap(1.3));
-  document.getElementById("zoomOut").addEventListener("click", () => zoomMap(0.7));
+  document.getElementById("zoomOut").addEventListener("click", () => zoomMap(1 / 1.3));
   document.getElementById("zoomReset").addEventListener("click", resetMapZoom);
 
   // Mouse wheel zoom on map
@@ -1712,7 +1723,7 @@ function blankOutSvg() {
     // Allow map drag when zoomed, even while editing (but not when clicking photo or controls)
     const clickedPhoto = e.target.id === "editPhoto";
     const clickedControls = e.target.closest('.zoom-controls') !== null;
-    if (mapZoom > 1 && !clickedPhoto && !clickedControls) {
+    if (e.button === 0 && !clickedPhoto && !clickedControls) {
       mapDragging = true;
       mapDragMoved = false;
       mapLastX = e.clientX;
@@ -1726,7 +1737,8 @@ function blankOutSvg() {
     if (mapDragging) {
       const dx = e.clientX - mapLastX;
       const dy = e.clientY - mapLastY;
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mapDragMoved = true;
+      if (!mapDragMoved && Math.hypot(dx, dy) < 5) return;
+      mapDragMoved = true;
       mapPanX += dx;
       mapPanY += dy;
       mapLastX = e.clientX;
@@ -1744,62 +1756,61 @@ function blankOutSvg() {
     mapInner.classList.remove("dragging");
   });
 
-  // Touch pinch zoom and pan for map
-  let mapTouchDist = 0;
-  let mapTouchCenter = { x: 0, y: 0 };
-
+  // A gesture can become a drag or pinch, but never revert to a tap.
+  let gesture = null;
+  function measureTouches(touches) {
+    const [a, b = a] = touches;
+    return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2,
+      distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+  }
   mapWrap.addEventListener("touchstart", e => {
-    // If touching the photo, let photo handlers handle it
-    if (e.target.id === "editPhoto") return;
-    if (e.touches.length === 2) {
-      e.preventDefault(); // Prevent page zoom
-      const [t0, t1] = e.touches;
-      mapTouchDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
-      mapTouchCenter = { x: (t0.clientX + t1.clientX) / 2, y: (t0.clientY + t1.clientY) / 2 };
-      mapInner.classList.add("dragging");
-    } else if (e.touches.length === 1 && mapZoom > 1) {
-      e.preventDefault(); // Prevent page scroll
-      mapDragging = true;
-      mapDragMoved = false;
-      mapLastX = e.touches[0].clientX;
-      mapLastY = e.touches[0].clientY;
-      mapInner.classList.add("dragging");
-    }
-  }, { passive: false });
+    if (!gesture && e.target.closest(".zoom-controls, #editPhoto")) return;
+    e.preventDefault();
+    gesture = { last: measureTouches(e.touches), tap: !gesture && e.touches.length === 1 };
+    mapInner.classList.add("dragging");
+  }, { passive:false });
 
   mapWrap.addEventListener("touchmove", e => {
-    // If touching photo, let photo handlers handle it
-    if (e.target.id === "editPhoto") return;
-    if (e.touches.length === 2) {
-      e.preventDefault();
-      const [t0, t1] = e.touches;
-      const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
-      const center = { x: (t0.clientX + t1.clientX) / 2, y: (t0.clientY + t1.clientY) / 2 };
-
-      if (mapTouchDist > 0) {
-        zoomMap(dist / mapTouchDist, center.x, center.y);
-        mapTouchDist = dist;
-      }
-    } else if (e.touches.length === 1 && mapDragging) {
-      const dx = e.touches[0].clientX - mapLastX;
-      const dy = e.touches[0].clientY - mapLastY;
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) mapDragMoved = true;
+    if (!gesture) return;
+    e.preventDefault();
+    const prev = gesture.last;
+    const next = measureTouches(e.touches);
+    const dx = next.x - prev.x, dy = next.y - prev.y;
+    if (gesture.tap && Math.hypot(dx, dy) < 8) return;
+    gesture.tap = false;
+    if (e.touches.length >= 2) {
+      if (prev.distance && next.distance)
+        zoomMap(next.distance / prev.distance, prev.x, prev.y, dx, dy);
+    } else {
       mapPanX += dx;
       mapPanY += dy;
-      mapLastX = e.touches[0].clientX;
-      mapLastY = e.touches[0].clientY;
       constrainPan();
       updateMapTransform();
     }
-  }, { passive: false });
+    gesture.last = next;
+  }, { passive:false });
 
-  mapWrap.addEventListener("touchend", () => {
-    if (mapDragging && mapDragMoved) suppressPhotoMapClickUntil = Date.now() + 250;
-    mapTouchDist = 0;
-    mapDragging = false;
-    mapDragMoved = false;
+  function finishMapTouch(e) {
+    if (!gesture) return;
+    if (e.cancelable) e.preventDefault();
+    suppressPhotoMapClickUntil = Date.now() + 350;
+    if (e.touches.length) {
+      gesture = { last: measureTouches(e.touches), tap:false };
+      return;
+    }
+    const { tap, last } = gesture;
+    gesture = null;
     mapInner.classList.remove("dragging");
-  });
+    if (!tap || e.type === "touchcancel") return;
+    const t = e.changedTouches[0];
+    if (Math.hypot(t.clientX - last.x, t.clientY - last.y) >= 8) return;
+    const el = document.elementFromPoint(t.clientX, t.clientY);
+    if (!el || !svg.contains(el)) return;
+    const hit = findStateElement(el);
+    if (hit) selectState(hit);
+  }
+  mapWrap.addEventListener("touchend", finishMapTouch, { passive:false });
+  mapWrap.addEventListener("touchcancel", finishMapTouch, { passive:false });
 
   const STATE_TEXTURE_MAX_DIM = 4096; // Legacy edit-on-map fallback raster cap
   const PATTERN_SOURCE_SCALE = 1;
@@ -3146,50 +3157,6 @@ function blankOutSvg() {
       selectState(hit);
     }
   };
-
-  // iOS needs touchend because click events can be unreliable on SVG
-  // Track if touch moved (to distinguish tap from scroll/pan)
-  let tapStartX = 0, tapStartY = 0, tapMoved = false;
-
-  document.addEventListener("touchstart", e => {
-    if (e.touches.length === 1) {
-      tapStartX = e.touches[0].clientX;
-      tapStartY = e.touches[0].clientY;
-      tapMoved = false;
-    }
-  }, { passive: true });
-
-  document.addEventListener("touchmove", e => {
-    if (e.touches.length === 1) {
-      const dx = Math.abs(e.touches[0].clientX - tapStartX);
-      const dy = Math.abs(e.touches[0].clientY - tapStartY);
-      if (dx > 8 || dy > 8) tapMoved = true;
-    }
-  }, { passive: true });
-
-  document.addEventListener("touchend", e => {
-    // Only handle taps (not drags)
-    if (tapMoved) return;
-    if (e.changedTouches.length !== 1) return;
-
-    const touch = e.changedTouches[0];
-    const el = document.elementFromPoint(touch.clientX, touch.clientY);
-    if (!el) return;
-
-    // Check if tapped inside the map area on a state
-    const inMap = el.closest("#mapWrap") || el.closest("#usaSvg");
-    if (!inMap) return;
-
-    // Skip if tapped on controls
-    if (el.closest(".zoom-controls")) return;
-    if (el.id === "editPhoto") return;
-
-    const hit = findStateElement(el);
-    if (hit) {
-      e.preventDefault();
-      selectState(hit);
-    }
-  }, { passive: false });
 
   function mapPhotoPrepareError(err) {
     var m = err && err.message ? String(err.message) : "";
