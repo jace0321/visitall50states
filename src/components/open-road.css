@@ -1,0 +1,130 @@
+
+.road header, .road nav, .road .logo, .road .cta, .road .tools, .road footer {display:flex;align-items:center}
+.road header, .road footer {padding:24px 5%;justify-content:space-between;position:relative;z-index:4}
+.road nav {gap:2vw;font-size:15px;font-weight:600}
+.road #menu {display:none}
+.road .cta {width:fit-content;gap:20px;justify-content:center;background:var(--accent);color:var(--btn);padding:17px 26px;font-weight:700;border-radius:40px}
+.road .cta:after {content:'→';font-size:20px}
+.road h1, .road h2, .road p, .road figure {margin:0}
+.road p {line-height:1.6}
+.road #demo {padding:7% 6%;display:grid;grid-template-columns:56% 38%;gap:6%;align-items:center}
+.road #demo p {margin:18px 0 24px;max-width:380px;font-size:18px}
+.road #map {width:100%;overflow:visible;filter:drop-shadow(0 4px 0 #0002)}
+.road #states path {stroke:var(--paper);stroke-width:3;fill:var(--empty);cursor:pointer}
+.road #states path:is(:focus, .road :hover) {stroke:var(--ink);filter:brightness(1.24);outline:none}
+.road select {display:block;margin:20px auto 0;border:1px solid;border-radius:22px;padding:10px 22px;background:var(--paper)}
+.road dialog {width:min(420px,94%);padding:24px;border:0;border-radius:18px;color:var(--ink);background:var(--paper)}
+.road dialog::backdrop {background:#091427b8}
+.road dialog button {position:absolute;right:12px;top:12px;background:var(--ink);color:white;border-radius:100%;width:36px;height:36px;font-size:24px}
+.road dialog img {width:100%;height:220px;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.road dialog h2 {font-size:36px;margin-right:22px}
+.road dialog p {margin:14px 0 22px}
+.road footer {border-top:1px solid #8885;gap:16px;flex-wrap:wrap;font-size:14px}
+@media(max-width:840px){
+.road nav {display:none}
+.road nav.open {position:absolute;top:95%;right:5%;background:var(--paper);color:var(--ink);display:grid;padding:24px;gap:22px;border-radius:12px;box-shadow:0 8px 26px #0003}
+.road header {padding:16px 4%}
+.road #menu {display:block;font-size:15px;margin-left:6px}
+.road .tools {margin-left:auto}
+.road #demo {display:flex;flex-direction:column-reverse;text-align:center;gap:30px;padding:60px 6%}
+.road #demo .cta {margin:auto}
+.road figure {width:100%}
+.road footer {justify-content:center}}
+@media(prefers-reduced-motion:reduce){
+.road html {scroll-behavior:auto}}
+@font-face{font-family:DM;src:url(/open-road/DMSerifDisplay-Regul.ttf)}@font-face{font-family:DM;font-style:italic;src:url(/open-road/DMSerifDisplay-Itali.ttf)}
+.road {font:16px Arial,sans-serif;--ink:#1c2529;--paper:#f8f6ef;--accent:#ffcd73;--btn:#211e18;--empty:#d2cdc0}
+.road .hero {height:94svh;min-height:670px;isolation:isolate;position:relative;color:white;display:flex;flex-direction:column;background:#1a1817}
+.road .scene, .road .hero:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 61%;z-index:-2}
+.road .hero:after {content:'';z-index:-1;background:linear-gradient(#08101788,transparent 27%,#180d0840 53%,#0c0b0ca8 100%),#16131535}
+.road .logo {gap:10px;font:24px DM;letter-spacing:-.8px}
+.road .login, .road .arrows button {border:1px solid #fffb;border-radius:40px;padding:11px 22px;font-size:15px}
+.road .intro {margin:auto;text-align:center;padding:35px 4%}
+.road .tag {font:600 12px Arial;letter-spacing:3.8px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:14px}
+.road .tag:before, .road .tag:after {content:'';width:46px;height:1px;background:#ffcd73}
+.road h1, .road h2 {font:normal clamp(64px,8.3vw,146px)/.98 DM;letter-spacing:-.05em}
+.road h1 {margin:26px 0 20px}
+.road i {color:#ffdc9a}
+.road .intro p {max-width:480px;margin:0 auto 28px;font-size:19px;text-shadow:0 2px 7px #000}
+.road .intro .cta {margin:auto}
+.road .sceneBar {margin:0 5%;border-top:1px solid #fff6;padding:23px 0 32px;display:flex;align-items:center;justify-content:space-between}
+.road .arrows, .road #location {display:flex;align-items:center;gap:14px}
+.road .arrows button {font-size:22px;width:46px;height:46px;padding:0}
+.road .arrows button:hover {background:white;color:#111}
+.road .arrows span {letter-spacing:3px;font:15px monospace;margin-right:12px}
+.road #location {font:24px DM}
+.road #location small {display:block;letter-spacing:2px;text-transform:uppercase;font:11px Arial;margin-bottom:4px}
+.road #demo h2 {font-size:clamp(46px,5vw,88px)}
+.road #demo i {color:#a04c28}
+@media(max-width:840px){
+.road .hero {height:95svh;min-height:605px}
+.road .logo {font-size:20px}
+.road .login {padding:8px 15px}
+.road .intro p {font-size:17px;max-width:350px}
+.road .tag {font-size:10px;letter-spacing:2px}
+.road h1 {font-size:clamp(54px,13vw,90px);text-wrap:balance}
+.road h1 i {display:block}
+.road .arrows {gap:7px}
+.road .arrows span {display:none}
+.road #location {font-size:18px;gap:6px}
+.road .sceneBar {padding:18px 0}
+.road .arrows button {width:40px;height:40px}}
+.road .hero {height:auto;min-height:100svh}
+.road main {flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2.5svh;padding:12px 0 20px}
+.road .intro {padding:0 3%;margin:0}
+.road h1 {font-size:min(7.6vw,10svh);margin:14px 0 10px}
+.road .intro p {margin:0 auto 16px;max-width:none;font-size:17px}
+.road .intro .cta {padding:12px 23px}
+.road figure#demo {display:block;width:min(60vw,64svh);padding:0;text-align:center}
+.road #map {display:block;filter:drop-shadow(0 5px 12px #12090088);--empty:#ede5d7}
+.road #states path {stroke:#fffaf1;stroke-width:2.5}
+.road #picker {background:#181915a8;color:white;border-color:#fff9;font-size:14px;margin:8px auto 0;padding:8px 15px}
+.road option {background:#222}
+.road .sceneBar {padding:14px 0}
+.road header {padding-block:16px}
+@media(max-width:840px){
+.road figure#demo {width:min(94vw,62svh)}
+.road h1 {font-size:min(14vw,7.5svh);margin:12px 0}
+.road .intro p {max-width:320px;font-size:16px;line-height:1.35}
+.road .logo {font-size:clamp(15px,5vw,20px);gap:5px}
+.road .login {padding:7px 11px}
+.road main {padding:8px 0 14px}
+}
+@media(max-height:730px){
+.road .tag {display:none}
+.road main {gap:10px}
+.road h1 {margin-top:0}
+.road header, .road .sceneBar {padding-block:9px}
+.road figure#demo {width:min(92vw,56svh)}}
+
+.road dialog {margin:auto}
+.road dialog img {height:190px}
+.road dialog h2 {font-size:34px}
+.road dialog a,.road nav.open {color:#211e18}
+.road .hero .cta {color:#211e18}
+.road .logo {white-space:nowrap}
+.road button:focus-visible,.road a:focus-visible {outline:3px solid #ffcd73}
+.road .tools>button {padding:8px 4px}
+.road #map path:focus-visible {stroke:#201f1c;stroke-width:6}
+.road .scene {max-width:none}
+.road select {cursor:pointer}
+.road .tools a {white-space:nowrap}
+@media(max-width:960px){
+.road .tools button[aria-haspopup] span+span {display:none}
+.road .tools button[aria-haspopup] {padding:3px}
+}
+@media(max-width:600px){
+.road .tools>div>div.absolute {position:fixed;top:58px;right:4vw;max-width:92vw}
+.road .tools>a {padding:6px 10px;font-size:13px}
+.road .tools>a span:first-child {display:none}
+.road .logo {font-size:clamp(14px,4.6vw,20px)}
+.road .logo svg {width:29px}
+}
+@media(max-width:1050px){
+.road nav{display:none}
+.road nav.open{position:absolute;top:95%;right:5%;background:var(--paper);color:var(--ink);display:grid;padding:24px;gap:22px;border-radius:12px;box-shadow:0 8px 26px #0003}
+.road #menu{display:block;margin-left:6px}
+.road .tools{margin-left:auto}
+}
+.road #picker {appearance:auto}
+.road .cta:after{line-height:1}
