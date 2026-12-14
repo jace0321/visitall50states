@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: "All 50 States Travel Guides — Road Trip Tips, Hidden Gems & Must-See Spots",
   description:
     "Explore all 50 US states with insider tips, must-see spots, hidden gems, and national parks. The ultimate road trip planning guide for families and adventure travelers.",
-  alternates: { canonical: "https://visitall50states.com/states" },
+  alternates: { canonical: "https://www.visitall50states.com/states" },
   openGraph: {
     title: "All 50 States Travel Guides — Road Trip Tips, Hidden Gems & Must-See Spots",
     description:
       "Explore all 50 US states with insider tips, must-see spots, hidden gems, and national parks.",
-    url: "https://visitall50states.com/states",
+    url: "https://www.visitall50states.com/states",
     type: "website",
   },
 };

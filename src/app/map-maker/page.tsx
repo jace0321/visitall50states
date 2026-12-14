@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import MapMakerEmbed from "./MapMakerEmbed";
 
 const QUICK_STEPS = [
-  "Upload a favorite photo from the trip",
-  "Drag and size it where it feels right",
-  "Download a cleaner map you can keep or share",
+  "Choose Photo, then tap a state or pick it from the list. Select + Photo and choose a picture from that trip.",
+  "Drag the picture to frame it inside the state. Pinch to zoom, then tap Apply. You can select the state again to edit or replace the photo.",
+  "Use Download to save a PNG. You can print or share a partial map after each trip, even if you’ve only visited one state.",
 ];
 
 const SHARE_JOURNEY_STEPS = [
@@ -38,15 +38,15 @@ const SHARE_JOURNEY_STEPS = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "Free USA Photo Map Maker — Create Your 50 State Travel Map",
+  title: "Free USA Photo Map Maker & States Visited Map",
   description:
-    "Create a free personalized 50 state photo map! Upload your travel photos, position them on the USA map, and download a beautiful keepsake of your American road trip adventures.",
-  alternates: { canonical: "https://visitall50states.com/map-maker" },
+    "Make a map of the U.S. states you’ve visited. Fill each state with a travel photo, flag or color and download a free PNG without signing up.",
+  alternates: { canonical: "https://www.visitall50states.com/map-maker" },
   openGraph: {
-    title: "Free USA Photo Map Maker — Create Your 50 State Travel Map",
+    title: "Free USA Photo Map Maker & States Visited Map",
     description:
       "Upload your travel photos and build a beautiful personalized USA map. Free, instant download. No account needed.",
-    url: "https://visitall50states.com/map-maker",
+    url: "https://www.visitall50states.com/map-maker",
     type: "website",
   },
 };
@@ -76,7 +76,7 @@ const faqJsonLd = {
       name: "Can I add a photo to every state?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes! You can upload a unique photo for each of all 50 states. Your progress is automatically saved in your browser so you can come back anytime.",
+        text: "Yes! You can upload a unique photo for each of all 50 states. Progress is saved in this browser. Download a copy before clearing browser data or switching devices.",
       },
     },
     {
@@ -92,7 +92,7 @@ const faqJsonLd = {
       name: "Can I order a printed canvas of my map?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes! After downloading your map, you can order it as a canvas print. There's an 'Order as Canvas Print' button that takes you directly to a printing service.",
+        text: "Yes! After downloading your map, you can order it as a canvas print. Open Tools and choose Order as Canvas Print to visit the printing service.",
       },
     },
   ],
@@ -108,6 +108,9 @@ export default function MapMakerPage() {
       <Header />
       <main className="min-h-screen bg-cloud pt-18 sm:pt-20">
         <div className="mx-auto w-full max-w-[2200px] px-1 py-2 sm:px-3 sm:py-6 xl:px-4">
+          <h1 className="mb-2 px-2 text-center text-base font-bold tracking-tight text-asphalt sm:text-2xl">
+            Free USA Photo Map Maker
+          </h1>
           <MapMakerEmbed />
         </div>
 
@@ -119,7 +122,7 @@ export default function MapMakerPage() {
                   Quick tips
                 </p>
                 <h2 className="mt-2 text-2xl font-black tracking-tight text-asphalt sm:text-3xl">
-                  A cleaner way to build your map.
+                  How to make a 50-state photo map
                 </h2>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
@@ -164,6 +167,30 @@ export default function MapMakerPage() {
                     </Link>
                   ) : null}
                 </div>
+              ))}
+            </div>
+          </div>
+          <div className="mx-auto grid max-w-5xl gap-8 px-4 py-6 md:grid-cols-2">
+            <div>
+              <h2 className="text-2xl font-bold text-asphalt">Make a map of states you’ve visited</h2>
+              <p className="mt-3 leading-relaxed text-asphalt/80">
+                Choose Color to mark each state you’ve visited, or Flag to fill it with its state flag.
+                The counter shows how many of the 50 states you’ve checked off. To find a small state,
+                zoom in or open Tools and use the checklist.
+              </p>
+              <p className="mt-3 leading-relaxed text-asphalt/80">
+                Planning your next stop? Browse our{" "}
+                <Link className="underline" href="/states">state travel guides</Link>{" "}
+                or see <Link className="underline" href="/travelers">other travelers’ maps</Link>.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-asphalt">Map Maker questions</h2>
+              {faqJsonLd.mainEntity.map(({ name, acceptedAnswer }) => (
+                <details key={name} className="border-b border-slate-200 py-3">
+                  <summary className="cursor-pointer font-semibold text-asphalt">{name}</summary>
+                  <p className="mt-2 leading-relaxed text-asphalt/80">{acceptedAnswer.text}</p>
+                </details>
               ))}
             </div>
           </div>

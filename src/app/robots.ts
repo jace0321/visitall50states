@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://visitall50states.com/sitemap.xml",
+    sitemap: "https://www.visitall50states.com/sitemap.xml",
   };
 }

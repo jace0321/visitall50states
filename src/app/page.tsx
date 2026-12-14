@@ -30,7 +30,9 @@ const WHAT_YOU_CAN_DO = [
   },
 ] as const;
 
-const SITE_URL = "https://visitall50states.com";
+const SITE_URL = "https://www.visitall50states.com";
+
+export const metadata = { alternates: { canonical: SITE_URL } };
 
 const HOME_JSON_LD = {
   "@context": "https://schema.org",

@@ -6,6 +6,7 @@ import { getAllStates } from "@/lib/states";
 import ExploreStates from "./ExploreStates";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/search" },
   title: "Explore",
   description:
     "Browse all 50 U.S. state travel guides, find public traveler maps, and open the free photo map maker — quick links and a filterable state list.",

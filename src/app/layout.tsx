@@ -32,14 +32,11 @@ export const metadata: Metadata = {
     "state travel stories",
     "interactive state map",
   ],
-  metadataBase: new URL("https://visitall50states.com"),
-  alternates: {
-    canonical: "https://visitall50states.com",
-  },
+  metadataBase: new URL("https://www.visitall50states.com"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://visitall50states.com",
+    url: "https://www.visitall50states.com",
     siteName: "Visit All 50 States",
     title:
       "Visit All 50 States — Interactive Photo Map & Travel Journal by State",

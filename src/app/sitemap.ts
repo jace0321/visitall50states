@@ -6,22 +6,22 @@ function slugifyStatePath(stateName: string) {
   return stateName.toLowerCase().replace(/\s+/g, "-");
 }
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://visitall50states.com";
-  const now = new Date();
+  const baseUrl = "https://www.visitall50states.com";
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/map-maker`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/states`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/travelers`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${baseUrl}/search`, lastModified: now, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/map-maker`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/states`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/travelers`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/search`, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const statePages: MetadataRoute.Sitemap = getAllStates().map((state) => ({
     url: `${baseUrl}/states/${getStateSlug(state)}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -40,8 +40,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       for (const p of profiles ?? []) {
         if (!p?.username) continue;
         travelerPages.push({
-          url: `${baseUrl}/travelers/${p.username}`,
-          lastModified: p.updated_at ? new Date(p.updated_at) : now,
+          url: `${baseUrl}/travelers/${encodeURIComponent(p.username)}`,
+          lastModified: p.updated_at ? new Date(p.updated_at) : undefined,
           changeFrequency: "weekly",
           priority: 0.72,
         });
@@ -63,8 +63,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             const stateSlug = slugifyStatePath(row.state_name ?? "");
             if (!username || !stateSlug) continue;
             travelerPages.push({
-              url: `${baseUrl}/travelers/${username}/${stateSlug}`,
-              lastModified: row.updated_at ? new Date(row.updated_at) : now,
+              url: `${baseUrl}/travelers/${encodeURIComponent(username)}/${encodeURIComponent(stateSlug)}`,
+              lastModified: row.updated_at ? new Date(row.updated_at) : undefined,
               changeFrequency: "monthly",
               priority: 0.65,
             });

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!state) return {};
 
   const slug = getStateSlug(state);
-  const url = `https://visitall50states.com/states/${slug}`;
+  const url = `https://www.visitall50states.com/states/${slug}`;
   const title = `${state.name} Travel Guide — Best Places to Visit, Hidden Gems & Road Trip Tips`;
   const description = `Planning a trip to ${state.name}? Discover must-see spots, hidden gems, ${state.nationalParks.length} national parks, and insider road trip tips for ${state.name} (${state.nickname}).`;
   const heroImage = stateHeroImages[state.code];
@@ -56,7 +56,7 @@ export default function StatePage({ params }: PageProps) {
   const nextState = currentIndex < allStates.length - 1 ? allStates[currentIndex + 1] : null;
 
   const slug = getStateSlug(state);
-  const url = `https://visitall50states.com/states/${slug}`;
+  const url = `https://www.visitall50states.com/states/${slug}`;
   const heroImage = stateHeroImages[state.code];
 
   const jsonLd = {
@@ -74,8 +74,8 @@ export default function StatePage({ params }: PageProps) {
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://visitall50states.com" },
-        { "@type": "ListItem", position: 2, name: "States", item: "https://visitall50states.com/states" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.visitall50states.com" },
+        { "@type": "ListItem", position: 2, name: "States", item: "https://www.visitall50states.com/states" },
         { "@type": "ListItem", position: 3, name: state.name, item: url },
       ],
     },

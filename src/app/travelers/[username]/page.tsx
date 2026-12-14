@@ -31,13 +31,15 @@ export async function generateMetadata({ params }: { params: { username: string 
     `${profile.statesVisited} states on their U.S. map. ` +
     (profile.northStar ?? profile.journeySummary).slice(0, 155);
 
+  const url = `https://www.visitall50states.com/travelers/${encodeURIComponent(profile.username)}`;
   return {
     title,
     description,
+    alternates: { canonical: url },
     openGraph: {
       title,
       description,
-      url: `https://visitall50states.com/travelers/${params.username}`,
+      url,
       siteName: "Visit All 50 States",
       type: "profile",
     },
