@@ -1030,13 +1030,85 @@
       }
     }
   </style>
+<style>
+@media screen {
+  :root{--accent:#24594e;--accent-dark:#173c35;--text:#1c302e;--muted:#516761;--gold:#ffcd73;--paper:#faf8f1}
+  body{background:var(--paper);min-height:0}
+  body .wrap{width:100%;height:100dvh;padding:0;display:flex;flex-direction:column;overflow:hidden}
+  .wrap>header{display:flex;align-items:center;justify-content:space-between;margin:0;padding:10px 18px;background:#fffdf8;border-bottom:1px solid #deded3;gap:8px}
+  .wrap h1{background:none;-webkit-text-fill-color:currentColor;color:var(--text);font:700 24px Georgia;margin:0}
+  #modeTabs{margin:0!important;gap:2px!important;background:#eeeee6;border-radius:30px;padding:3px;flex-wrap:nowrap!important}
+  #modeTabs button,#exportMap,#studioDock button{font:650 14px system-ui;border:0;cursor:pointer;border-radius:24px;padding:0 18px;height:44px;box-shadow:none;min-width:0;width:auto;white-space:nowrap}
+  #modeTabs button.secondary{background:transparent;color:var(--muted)}
+  #exportMap,#studioDock #addImage,.fs-btn--apply{background:var(--gold);color:var(--text)}
+  #exportMap svg,#settings svg{vertical-align:middle;margin-right:6px}
+  #photoMapMode,#flagMapMode{flex:1;min-height:0;position:relative}
+  #photoMapMode .grid,#photoMapMode .grid>div:last-child,#flagModeLayout,.flag-map-card{display:block!important;margin:0;padding:0;width:100%;height:100%;max-height:none}
+  #mobileStateActions,#mapWrap+.tiny,.flag-map-card>div:first-child,#flagModeToggle,#flagProgressBar,#selectedState,.desktop-map-card>.row:first-of-type,#pickPhotoStatus:empty{display:none!important}
+  #mapWrap,#flagPreviewViewport{height:100%!important;width:100%!important;min-height:0!important;aspect-ratio:auto!important;border:0!important;box-shadow:none!important;border-radius:0!important;touch-action:none;background:radial-gradient(#d9dbcf .8px,transparent 1px) 0 0/18px 18px,var(--paper)!important}
+  #flagPreviewStage{inset:0!important;margin:auto;width:min(100%,169.78cqh);height:auto;aspect-ratio:1000/589}
+  #flagPreviewViewport{container-type:size}
+  #flagMapContainer,#flagSvg{background:transparent!important}
+  #usaSvg :is(path,polygon,polyline,rect){stroke:#fffdf5;stroke-width:1.8}
+  #usaSvg .selected{stroke:#bf561c!important;filter:none;stroke-width:3!important}
+  #usaSvg .selected.empty-state{fill:var(--gold)!important}
+  #mapInner{filter:drop-shadow(0 3px 2px #223c3422)}
+  #mapWrap .zoom-controls,.flag-map-card .zoom-controls{top:12px;right:12px;left:auto;bottom:auto;flex-direction:column;gap:0;border:1px solid #deded3;border-radius:16px;background:#fffef9;box-shadow:0 4px 14px #1c302e14}
+  .wrap .zoom-controls button{border:none;background:none;color:var(--text);box-shadow:none;width:44px;height:44px;font:500 22px system-ui}
+  #tripMeter{position:absolute;top:12px;left:12px;z-index:10;border-radius:14px;background:#fffef9;padding:10px 14px;box-shadow:0 4px 16px #1c302e10;pointer-events:none;font:600 13px system-ui}
+  #tripMeter strong{font-size:18px;color:var(--accent)}
+  #tripMeter span{display:block;height:5px;margin-top:6px;background:#e4e6de;border-radius:4px}
+  #tripMeter i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+  #studioDock{padding:12px 16px max(12px,env(safe-area-inset-bottom));background:#fffdf8;border-top:1px solid #deded3;display:flex;justify-content:center;align-items:center;gap:10px;position:relative}
+  #studioDock select,#studioDock #settings{height:44px;border:1px solid #d4d9cf;color:var(--text);border-radius:24px;background:#fffdf8;padding:0 12px;font:600 16px system-ui;min-width:0}
+  #studioDock #editBtn{background:var(--accent);color:white}
+  #studioDock button:disabled{opacity:.55;cursor:default}
+  #studioDock small{color:var(--muted);font-size:13px}
+  #pickPhotoStatus:not(:empty){position:absolute;bottom:100%;background:white;padding:8px;border-radius:12px}
+  #toolsPanel{width:min(420px,96vw);max-height:88dvh;padding:0;border:none;border-radius:22px;color:var(--text);overscroll-behavior:contain}
+  #toolsPanel::backdrop{background:#122e2a66}
+  #toolsPanel .card{display:block!important;box-shadow:none;max-height:none!important;overflow:visible!important;padding:16px}
+  #toolsPanel header{position:sticky;top:0;background:white;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;margin:0;z-index:3;border-bottom:1px solid #eee}
+  #toolsPanel header button{width:44px;height:44px;font-size:24px;border:0;background:#f2f3ef;border-radius:50%}
+  #photoEditorModal .fs-modal__controls{max-height:48dvh;overflow:auto;background:#172d2b;padding:10px}
+  #photoEditorModal .fs-modal__header{background:#172d2b}
+  #photoEditorModal .fs-tool-btn{border-radius:12px;min-width:42px;min-height:42px}
+  #photoEditorModal input{accent-color:var(--gold)}
+  #fsCanvas{min-height:0}
+  @media(max-width:740px){
+    .wrap h1,#settings span,#exportMap span{display:none}
+    .wrap>header{padding:8px 10px}
+    #modeTabs button{padding:0 13px;font-size:13px}
+    #exportMap,#studioDock #settings{width:44px;flex:none;padding:0}
+    #settings svg,#exportMap svg{margin:0}
+    #studioDock{padding-inline:9px;gap:6px}
+    #studioDock select{flex:1}
+    #studioDock button{padding:0 12px;font-size:13px}
+    #studioDock select~small{position:absolute;bottom:calc(100% + 10px);background:var(--paper);padding:5px 10px;border-radius:20px;pointer-events:none}
+    #toolsPanel{margin:auto auto 0;border-radius:22px 22px 0 0;width:100%;max-width:100%}
+    #mapWrap .zoom-controls,.flag-map-card .zoom-controls{flex-direction:row}
+    #tripMeter{font-size:12px;padding:7px 10px}
+    #tripMeter strong{font-size:15px}
+  }
+  @media(max-height:510px){#studioDock small{display:none}#studioDock,.wrap>header{padding-block:3px}}
+}
+@media print{#studioDock,#tripMeter,#exportMap,dialog,.zoom-controls{display:none!important}}
+#toolsPanel .card[hidden]{display:none!important}
+body>footer{display:none}
+#modeTabs .btn{flex:none}
+#flagPreviewViewport #flagPreviewStage{height:min(100%,58.9cqw);width:min(100%,169.78cqh)}
+#flagMapMode #flagPreviewViewport{min-height:0!important}
+#toolsPanel footer{padding:10px!important;margin:0!important}
+#studioDock #addImage[hidden],#statePicker[hidden]{display:none}
+#studioDock #editBtn{flex:none}
+#studioDock #mapTip{white-space:nowrap}
+@media(max-width:900px){#studioDock select~small{position:absolute;bottom:calc(100% + 8px);background:var(--paper);padding:5px 8px;border-radius:18px;pointer-events:none}}
+#modeTabs button.btn{padding-block:0}
+#photoMapMode .grid>div:last-child{min-height:0}
+</style>
 </head>
 
 <body>
-<!-- Site header -->
-<div style="background:rgba(15,23,42,0.95);padding:10px 20px;text-align:center;font-family:'Inter',system-ui,sans-serif;font-size:13px;border-bottom:1px solid rgba(245,158,11,0.15);">
-  <a href="/" style="color:#94a3b8;text-decoration:none;font-weight:500;letter-spacing:0.02em;">&#8592; Back to <span style="color:#f59e0b;">visitall50states.com</span></a>
-</div>
 <!-- Mobile Fullscreen Map Selector - MUST be outside .wrap for true fullscreen -->
 <div id="mobileMapModal" class="mobile-map-modal">
   <div class="mobile-map-modal__header">
@@ -1063,14 +1135,14 @@
 
   <div class="wrap">
     <header>
-      <h1>Make Your Own 50-State Photo Map</h1>
-      <p class="sub">Tap a state, choose a photo, and fill it in. Track your journey across all 50.</p>
+      <h1>Map Maker</h1>
       <!-- Mode tabs -->
       <div id="modeTabs" style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
-        <button class="btn" id="tabPhotoMap" onclick="switchMode('photo')" style="background:var(--accent);color:#fff;">Photo Map</button>
-        <button class="btn secondary" id="tabFlagMap" onclick="switchMode('flag')">Flag Map</button>
-        <button class="btn secondary" id="tabColorMap" onclick="switchMode('color')">Color Map</button>
+        <button class="btn" id="tabPhotoMap" onclick="switchMode('photo')" style="background:var(--accent);color:#fff;">Photo</button>
+        <button class="btn secondary" id="tabFlagMap" onclick="switchMode('flag')">Flag</button>
+        <button class="btn secondary" id="tabColorMap" onclick="switchMode('color')">Color</button>
       </div>
+      <button id="exportMap" aria-label="Download map"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download</span></button>
     </header>
 
 <!-- Hidden canvas for editing -->
@@ -1237,8 +1309,6 @@
         </div>
       </div>
     </div>
-  </div>
-
 
 <script>
 
@@ -1480,8 +1550,8 @@
     try {
       const saved = localStorage.getItem("photoMapProgress");
       const dbPhotoState = await loadAllPhotoStateDb();
-      if (saved) {
-        const obj = JSON.parse(saved);
+      if (saved || Object.keys(dbPhotoState).length) {
+        const obj = { ...dbPhotoState, ...JSON.parse(saved || "{}") };
         Object.entries(obj).forEach(([stateId, savedValue]) => {
           const dataUrl = typeof savedValue === "string" ? savedValue : savedValue && savedValue.image;
           const photoData = typeof savedValue === "object" && savedValue ? savedValue.photoData : null;
@@ -1560,6 +1630,7 @@
     // Show Edit button if state has a photo
     editBtn.style.display = originalImages[id] ? "inline-block" : "none";
     updateMobileStateActions(id, nm);
+    window.refreshStudio?.();
   }
 
   function findStateElement(start) {
@@ -1920,9 +1991,9 @@ function blankOutSvg() {
     if (!img) return src;
 
     const largestDim = Math.max(img.width || 0, img.height || 0);
-    if (!largestDim || largestDim <= maxDim) return src;
+    if (!largestDim || (largestDim <= maxDim && !src.startsWith("blob:"))) return src;
 
-    const scale = maxDim / largestDim;
+    const scale = Math.min(1, maxDim / largestDim);
     const width = Math.max(1, Math.round((img.width || maxDim) * scale));
     const height = Math.max(1, Math.round((img.height || maxDim) * scale));
 
@@ -2059,9 +2130,10 @@ function blankOutSvg() {
       }
 
       ctx.translate(bbox.x + bbox.width / 2, bbox.y + bbox.height / 2);
-      ctx.rotate((photoData.rotation || 0) * Math.PI / 180);
+      // Match the order of translation, flip and rotation in renderFsPhoto.
+      ctx.translate((photoData.x || 0) * scaleToOutput, (photoData.y || 0) * scaleToOutput);
       ctx.scale(photoData.flipX || 1, 1);
-      ctx.translate((photoData.x || 0) * scaleToOutput * (photoData.flipX || 1), (photoData.y || 0) * scaleToOutput);
+      ctx.rotate((photoData.rotation || 0) * Math.PI / 180);
       ctx.globalAlpha = (photoData.opacity ?? 100) / 100;
 
       if (photoData.feather > 0) {
@@ -2243,7 +2315,7 @@ function blankOutSvg() {
       if (!geometry) continue;
 
       ctx.save();
-      ctx.fillStyle = PHOTO_MAP_BASE_FILL;
+      ctx.fillStyle = includeStrokes ? PHOTO_MAP_BASE_FILL : "#82a99a";
       ctx.fill(geometry.path);
 
       const photoData = statePhotoData[stateId];
@@ -2284,6 +2356,7 @@ function blankOutSvg() {
   }
 
   function queuePhotoRender() {
+    window.refreshStudio?.();
     if (!photoRenderCanvas || photoRenderQueued) return;
     photoRenderQueued = true;
     requestAnimationFrame(async () => {
@@ -2291,7 +2364,7 @@ function blankOutSvg() {
       const { vbWidth, vbHeight } = getViewBoxMetrics(svg);
       const width = LIVE_PREVIEW_MIN_WIDTH;
       const height = Math.round(width * (vbHeight / vbWidth));
-      await renderPhotoMapToCanvas(photoRenderCanvas, { width, height, includeStrokes: false });
+      await renderPhotoMapToCanvas(photoRenderCanvas, { width, height, clearColor: "transparent", includeStrokes: false });
       photoRenderCanvas.style.width = "100%";
       photoRenderCanvas.style.height = "100%";
     });
@@ -2732,7 +2805,7 @@ function blankOutSvg() {
     fsStateName.textContent = `Position photo for ${stateName}`;
 
     function showEditor(displayUrl, imgWidth, imgHeight) {
-      originalImages[idKey] = displayUrl;
+      const prior = !sourceFile && statePhotoData[idKey];
       fsState.active = true;
       fsState.stateId = idKey;
       fsState.imageUrl = displayUrl;
@@ -2760,7 +2833,7 @@ function blankOutSvg() {
       // Check if page is zoomed and warn user
       if (window.visualViewport && window.visualViewport.scale > 1.05) {
         alert('Please zoom out to 100% before editing. Double-tap or pinch out on the page first.');
-        delete originalImages[idKey];
+        
         closeFsEditor();
         return;
       }
@@ -2784,6 +2857,25 @@ function blankOutSvg() {
           (shapeRect.height * paddingRatio) / imgHeight
         );
         fsState.scale = fitScale;
+        if (prior?.shapeW && prior.shapeH && prior.sourceImage === displayUrl) {
+          const viewW = bbox.width + 2 * padding, viewH = bbox.height + 2 * padding;
+          const ratio = Math.min(shapeRect.width/viewW, shapeRect.height/viewH) /
+                        Math.min(prior.shapeW/viewW, prior.shapeH/viewH);
+          fsState.scale = prior.scale * ratio * prior.imgWidth / imgWidth;
+          fsState.x = prior.x * ratio;
+          fsState.y = prior.y * ratio;
+          fsState.rotation = prior.rotation;
+          fsState.flipX = prior.flipX || 1;
+          fsState.opacity = fsOpacitySlider.value = prior.opacity ?? 100;
+          fsOpacityVal.textContent = fsState.opacity;
+          fsState.feather = fsFeatherSlider.value = prior.feather || 0;
+          fsFeatherVal.textContent = fsState.feather;
+          fsState.bgColor = prior.bgColor;
+          if (prior.bgColor) {
+            fsBgColorPicker.value = prior.bgColor;
+            fsBgTransparentBtn.textContent = 'None';
+          }
+        }
         renderFsPhoto();
       });
     }
@@ -2962,7 +3054,7 @@ function blankOutSvg() {
     if (!fsState.active || !fsState.imageUrl) return;
 
     const photoData = getFsPlacementData();
-    originalImages[fsState.stateId] = photoData.sourceImage;
+
 
     try {
       photoData.sourceImage = await compressImageForStorage(photoData.sourceImage);
@@ -2970,6 +3062,11 @@ function blankOutSvg() {
       console.warn('Could not compress source image for storage:', e);
     }
 
+    if (photoData.sourceImage.startsWith('blob:')) {
+      alert('This photo could not be saved. Please try a smaller file.');
+      return;
+    }
+    originalImages[fsState.stateId] = photoData.sourceImage;
     statePhotoData[fsState.stateId] = photoData;
 
     try {
@@ -3127,11 +3224,19 @@ function blankOutSvg() {
     renderFsPhoto();
   });
   document.getElementById("fsCancel").addEventListener("click", closeFsEditor);
-  document.getElementById("fsApply").addEventListener("click", applyFsEdit);
+  document.getElementById("fsApply").addEventListener("click", async function () {
+    this.disabled = true;
+    document.getElementById('fsCancel').disabled = true;
+    try { await applyFsEdit(); }
+    finally {
+      this.disabled = false;
+      document.getElementById('fsCancel').disabled = false;
+    }
+  });
 
   // Close fullscreen editor with Escape key
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && fsState.active) {
+    if (e.key === "Escape" && fsState.active && !document.getElementById("fsApply").disabled) {
       closeFsEditor();
     }
   });
@@ -3179,6 +3284,7 @@ function blankOutSvg() {
       return;
     }
 
+    const targetState = selectedId;
     var statusEl = document.getElementById("pickPhotoStatus");
     shouldConvertHeic(file).then(function (heic) {
       if (statusEl) statusEl.textContent = heic ? "Converting HEIC photo on server…" : "Preparing photo…";
@@ -3192,7 +3298,7 @@ function blankOutSvg() {
       })
       .then(function (o) {
         if (statusEl) statusEl.textContent = "";
-        openFullscreenEditor(selectedId, o.dataUrl, o.normalized);
+        openFullscreenEditor(targetState, o.dataUrl, o.normalized);
         fileInput.value = "";
       })
       .catch(function (err) {
@@ -3218,7 +3324,7 @@ function blankOutSvg() {
   }
 
   document.getElementById("clearBtn").addEventListener("click", () => {
-    if (selectedId) clearStateImage(selectedId);
+    if (selectedId && confirm("Remove this photo from your map?")) clearStateImage(selectedId);
   });
 
   if (mobileClearBtn) {
@@ -4480,9 +4586,10 @@ function blankOutSvg() {
         };
 
         previewViewport.addEventListener('pointerdown', (event) => {
+          if (event.pointerType === 'touch') return;
           // Allow drag from anywhere in the viewport (label clicks won't drag — they stay short taps)
           if (!beginPreviewDrag(event.clientX, event.clientY)) return;
-          previewViewport.setPointerCapture?.(event.pointerId);
+          // Keep tap events targeted at the state until dragging starts.
         });
 
         previewViewport.addEventListener('mousedown', (event) => {
@@ -4500,6 +4607,7 @@ function blankOutSvg() {
             previewPinchStartDist = Math.hypot(dx, dy);
             previewPinchStartScale = previewTransform.scale;
             previewDrag = null; // cancel single-finger drag
+            previewSuppressClickUntil = Date.now() + 300;
           } else if (event.touches.length === 1) {
             beginPreviewDrag(event.touches[0].clientX, event.touches[0].clientY);
           }
@@ -4518,6 +4626,8 @@ function blankOutSvg() {
         };
 
         previewViewport.addEventListener('pointermove', (event) => {
+          if (event.pointerType === 'touch') return;
+          if (previewDrag?.moved) previewViewport.setPointerCapture?.(event.pointerId);
           updatePreviewDrag(event.clientX, event.clientY);
         });
 
@@ -4562,8 +4672,10 @@ function blankOutSvg() {
           applyPreviewTransform();
         });
         previewViewport.addEventListener('touchend', (event) => {
+          if (previewPinchStartDist) previewSuppressClickUntil = Date.now() + 250;
           previewPinchStartDist = 0;
           stopPreviewDrag(event);
+          if (event.touches.length === 1) beginPreviewDrag(event.touches[0].clientX, event.touches[0].clientY);
         }, { passive: true });
       }
 
@@ -4620,6 +4732,7 @@ function blankOutSvg() {
 
     // Mode switcher
     function switchMode(mode) {
+      window.activateStudio?.(mode);
       const photoMode = document.getElementById('photoMapMode');
       const flagMode = document.getElementById('flagMapMode');
       const tabPhoto = document.getElementById('tabPhotoMap');
@@ -4814,7 +4927,92 @@ function blankOutSvg() {
   })();
   </script>
 
+<div id="tripMeter" aria-live="polite"><strong id="totalStates">0</strong> / 50 <b id="metric">photos</b><span><i></i></span></div>
+<div id="studioDock">
+  <select id="statePicker" aria-label="Choose a state"><option value="" disabled selected>Pick a state</option></select>
+  <button id="addImage" disabled>+ Photo</button>
+  <small id="mapTip">Tap a state or choose from the list</small>
+  <button id="settings" aria-label="Map tools" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>Tools</span>
+  </button>
+</div>
+<dialog id="toolsPanel" aria-labelledby="toolHeading">
+  <header><strong id="toolHeading">Map tools</strong><button aria-label="Close tools" onclick="this.closest('dialog').close()">×</button></header>
+</dialog>
   </div><!-- end .wrap -->
+<script type=module>
+(() => {
+  const byId = id => document.getElementById(id);
+  const picker = byId('statePicker'), add = byId('addImage'), tools = byId('toolsPanel');
+  const photoTools = document.querySelector('.desktop-map-card');
+  const flagTools = document.querySelector('.flag-controls-card');
+  const meter = byId('tripMeter'), tip = byId('mapTip');
+  const states = [...svg.querySelectorAll('path[id],polygon[id]')].filter(el => /^[A-Z]{2}$/.test(el.id));
+  states.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name));
+  for (const el of states) picker.add(new Option(el.dataset.name, el.id));
+  picker.onchange = () => selectState(findStateElementById(picker.value));
+  add.onclick = () => fileInput.click();
+  add.after(editBtn);
+  tip.after(byId('pickPhotoStatus'));
+  const clear = byId('clearBtn');
+  photoTools.prepend(clear);
+  photoTools.querySelector('.section-title').remove();
+  photoTools.querySelector('.row').remove();
+  tools.append(photoTools,flagTools);
+  tools.append(document.querySelector("footer"));
+  byId('settings').onclick = () => tools.showModal();
+  tools.addEventListener('click', e => {
+    if (e.target === tools || e.target === clear) tools.close();
+  });
+  let mode = 'photo';
+  byId('exportMap').onclick = () => mode === 'photo' ? byId('downloadBtn').click() : flagDownload();
+  const flagZoom = document.createElement('div');
+  flagZoom.className = 'zoom-controls';
+  document.querySelector('.flag-map-card').append(flagZoom);
+  for (const [label,symbol,step] of [['Zoom in','+',1],['Zoom out','−',-1],['Reset view','⟲',0]]) {
+    const btn = document.createElement('button');
+    btn.title = label;
+    btn.textContent = symbol;
+    btn.onclick = () => {
+      if (!step) return byId('flagPreviewZoomReset').click();
+      const zoom = byId('flagPreviewZoom');
+      zoom.value = Number(zoom.value) + step * .3;
+      zoom.dispatchEvent(new Event('input'));
+    };
+    flagZoom.append(btn);
+  }
+  function refresh() {
+    const photo = mode === 'photo';
+    const saved = id => !!(statePhotoData[id] || legacyStateImages[id]);
+    const count = photo ? states.filter(el => el.id !== 'DC' && saved(el.id)).length : Number(byId('flagCounter').textContent);
+    byId('totalStates').textContent = count;
+    byId('metric').textContent = photo ? 'with photos' : 'visited';
+    meter.querySelector('i').style.width = count*2 + '%';
+    picker.hidden = add.hidden = !photo;
+    picker.value = selectedId || '';
+    add.disabled = !selectedId;
+    add.textContent = saved(selectedId) ? 'Replace' : '+ Photo';
+    editBtn.style.display = photo && originalImages[selectedId] ? 'block' : 'none';
+    clear.style.display = saved(selectedId) ? 'block' : 'none';
+    clear.textContent = 'Remove photo from ' + picker.selectedOptions[0]?.text;
+    tip.textContent = photo ? (selectedId ? 'Drag to move • Pinch or scroll to zoom' : 'Tap a state or choose from the list') : 'Tap states to mark your travels';
+    for (const el of states) el.classList.toggle('empty-state', !saved(el.id));
+  }
+  function activate(next) {
+    mode = next;
+    const photo = mode === 'photo';
+    byId(photo ? 'photoMapMode' : 'flagMapMode').append(meter);
+    photoTools.hidden = !photo; flagTools.hidden = photo;
+    tools.append(photo ? photoTools : flagTools);
+    byId('toolHeading').textContent = photo ? 'Photo map tools' : 'States & settings';
+    refresh();
+  }
+  activate('photo');
+  window.refreshStudio = refresh;
+  window.activateStudio = activate;
+  new MutationObserver(refresh).observe(byId('flagCounter'),{childList:true});
+})();
+</script>
 
   <footer style="text-align:center; padding:30px 20px; color:var(--muted); font-size:13px; margin-top:20px;">
     <p style="margin-bottom:8px;">
