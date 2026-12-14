@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: "About — Why Visit All 50 States Exists",
   description:
     "Visit All 50 States started as a personal road trip project and grew into a tool for anyone chasing the 50-state mission. Here's how it happened.",
-  alternates: { canonical: "https://visitall50states.com/about" },
+  alternates: { canonical: "https://www.visitall50states.com/about" },
 };
 
 export default function AboutPage() {

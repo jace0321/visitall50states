@@ -14,7 +14,7 @@ const getTravelerEntryCached = cache(async (username: string, stateSlug: string)
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const SITE = "https://visitall50states.com";
+const SITE = "https://www.visitall50states.com";
 
 export async function generateMetadata({ params }: { params: { username: string; state: string } }): Promise<Metadata> {
   const profile = await getTravelerProfileCached(params.username);
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: { username: string;
     return { title: "State journal", robots: { index: false, follow: false } };
   }
 
-  const title = `${entry.stateName} with ${profile.displayName} | Visit All 50 States`;
+  const title = `${entry.stateName} with ${profile.displayName}`;
   const description = entry.summary.trim().slice(0, 160);
   const hero = resolveEntryHeroImageUrl(entry);
   const ogImage =
@@ -32,13 +32,15 @@ export async function generateMetadata({ params }: { params: { username: string;
       ? hero
       : `${SITE}${hero.startsWith("/") ? hero : `/${hero}`}`;
 
+  const url = `${SITE}/travelers/${encodeURIComponent(profile.username)}/${encodeURIComponent(params.state)}`;
   return {
     title,
     description,
+    alternates: { canonical: url },
     openGraph: {
       title,
       description,
-      url: `${SITE}/travelers/${params.username}/${params.state}`,
+      url,
       images: [{ url: ogImage, alt: `${entry.stateName} — ${profile.displayName}` }],
     },
     twitter: {

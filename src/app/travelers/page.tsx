@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { getCommunityStoryPreviews, getTravelerSpotlightCards } from "@/lib/community/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/travelers" },
   title: "Travelers",
   description:
     "Meet families and road trippers chasing all 50 states. Open a traveler page for their live U.S. map, then tap any state for photos, videos, and stories from the road.",
